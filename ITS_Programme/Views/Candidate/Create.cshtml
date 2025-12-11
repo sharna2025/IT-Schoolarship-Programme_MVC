@@ -1,0 +1,111 @@
+﻿@model ITS_Programme.Models.ViewModels.CandidateVM
+@{
+    ViewBag.Title = "Create Candidate";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Create Candidate</h2>
+
+    
+    @using (Ajax.BeginForm("Create", "Candidate",
+        new AjaxOptions
+        {
+            HttpMethod = "POST",
+            InsertionMode = InsertionMode.Replace,
+            UpdateTargetId = "msg",
+            OnComplete = "clearAll"
+        },
+        new { enctype = "multipart/form-data", id = "createForm" }))
+
+     {
+        <div class="row mb-3">
+            <!-- Left Column -->
+            <div class="col-md-6">
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.CandidateName, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.CandidateName, new { @class = "form-control" })
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Age, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Age, new { type = "number", @class = "form-control" })
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Gender, new { @class = "form-label" })
+                    @Html.DropDownListFor(m => m.Gender, new SelectList(new[] { "Male", "Female", "Other" }), "--Select Gender--", new { @class = "form-control" })
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Contact, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Contact, new { @class = "form-control" })
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Educational Qualification</label><br />
+                    @{
+                        string[] qualifications = new[] { "SSC", "HSC", "BBA", "BA", "MBA", "MA" };
+                    }
+                    @foreach (var q in qualifications)
+                    {
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="EducationalQualification" value="@q" id="@q" />
+                            <label class="form-check-label" for="@q">@q</label>
+                        </div>
+                    }
+                </div>
+
+
+                </div>
+
+            <!-- Right Column -->
+            <div class="col-md-6">
+                <div class="mb-3">
+                    @Html.Label("Picture", new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Picturefile, new { type = "file", @class = "form-control" })
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.DateOfBirth, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.DateOfBirth, new { type = "date", @class = "form-control" })
+                </div>
+                <div class="mb-3 d-flex align-items-center">
+                    @Html.CheckBoxFor(m => m.IsQualified, new { @class = "form-check-input me-2" })
+                    @Html.LabelFor(m => m.IsQualified, "Qualified", new { @class = "form-check-label" })
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.MaritalStatus, new { @class = "form-label" })
+                    @Html.DropDownListFor(m => m.MaritalStatus, new SelectList(new[] { "Single", "Married", "Other" }), "--Select Status--", new { @class = "form-control" })
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Email, new { type = "email", @class = "form-control" })
+                </div>
+            </div>
+        </div>
+
+        <!-- Courses Section -->
+        <div class="mb-4">
+            <button type="button" id="addmore" class="btn btn-primary btn-sm mb-2">Add More Courses</button>
+            <div id="container">
+                @Html.Action("AddNewCourse", "Candidate")  
+            </div>
+        </div>
+
+        <!-- Submit Buttons -->
+        <div class="mb-3">
+            <input type="submit" value="Create" class="btn btn-success" />
+            @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary ms-2" })
+        </div>
+    }
+</div>
+
+
+
+<!-- Ajax response message container -->
+<div id="msg"></div>
+
+
+@section scripts {
+    <script src="~/Scripts/jquery.unobtrusive-ajax.js"></script>
+    <script>
+        function clearAll() {
+            $("#createForm").trigger("reset");
+        }
+    </script>
+}
